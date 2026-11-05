@@ -24,7 +24,11 @@
 .DS_Store
 *.pem
 
+# local workflow docs (scope, specs): kept on this machine only
+/docs/
+
 # debug
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
