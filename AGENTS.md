@@ -3,3 +3,49 @@
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
+
+## Stack
+
+- **Language / Runtime**: TypeScript 5 (strict), React 19.2
+- **Framework**: Next.js 16.2 (App Router, `src/` dir, `@/*` maps to `src/*`)
+- **Key dependencies**: Tailwind CSS 4 (CSS first config in `src/app/globals.css`), Framer Motion 12, GSAP 3 with `@gsap/react`, Zod 4, Resend, next-themes
+- **Package manager**: pnpm
+- **Hosting**: Vercel; env vars are listed in `.env.example`
+
+## Build approach
+
+**Journey**: each phase finishes one complete visitor path, every step, state, and polish, before the next path starts.
+
+## Commands
+
+```bash
+pnpm install
+pnpm dev     # http://localhost:3000, redirects to /es or /en
+pnpm build
+pnpm lint
+# Test: none yet (scope feature 3, "Test harness and CI", is planned)
+```
+
+## Specs
+
+Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`. All of `docs/` is gitignored on purpose: workflow notes stay on this machine.
+
+## Rules
+
+- Every page lives under `src/app/[lang]/` (`es` is the default, `en` the other). `src/proxy.ts` (the Next 16 name for middleware) redirects any path without a locale prefix.
+- No hard coded UI text: copy goes in `src/i18n/messages/{es,en}.json`, and server components pass the slice a client component needs as a `dictionary` prop.
+- Pages and layouts are server components; only components with motion, state, or browser APIs use `"use client"`.
+- Merge Tailwind classes with `cn()` from `@/lib/utils`. Theme colors are CSS tokens in `globals.css` (`background`, `foreground`, `muted`, `border`, `accent`).
+- Every animation respects `prefers-reduced-motion`: Framer Motion through `MotionConfigProvider`, GSAP by checking the media query inside `useGSAP`.
+- The site URL comes from `NEXT_PUBLIC_SITE_URL` (fallback `https://jairogonzalez.vercel.app`).
+
+## Git
+
+- integration: on
+- branch prefix: feat/
+- commit: per-milestone
+
+## Context files
+
+- [src/i18n/AGENTS.md](src/i18n/AGENTS.md): locale config, dictionaries, and the project content stored in the message files
+- [src/app/api/contact/AGENTS.md](src/app/api/contact/AGENTS.md): contact form flow, Resend delivery, mock mode, and honeypot
