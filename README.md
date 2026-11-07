@@ -40,7 +40,7 @@ Open [http://localhost:3000](http://localhost:3000); you will be redirected to `
 |---|---|---|
 | `RESEND_API_KEY` | In production | Sends contact form emails. Without it, development runs in mock mode (the message is only logged) and production answers 503. |
 | `CONTACT_FROM_EMAIL` | No | Verified sender address. Defaults to `Portafolio <onboarding@resend.dev>`. |
-| `NEXT_PUBLIC_SITE_URL` | No | Public site URL used for metadata, the sitemap and `robots.txt`. |
+| `SITE_URL` | No | Public site URL used for metadata, the sitemap and `robots.txt`. Defaults to the production URL. |
 
 ## Project structure
 

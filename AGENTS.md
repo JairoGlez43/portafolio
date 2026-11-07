@@ -37,7 +37,7 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`. All of `docs/` is g
 - Pages and layouts are server components; only components with motion, state, or browser APIs use `"use client"`.
 - Merge Tailwind classes with `cn()` from `@/lib/utils`. Theme colors are CSS tokens in `globals.css` (`background`, `foreground`, `muted`, `border`, `accent`).
 - Every animation respects `prefers-reduced-motion`: Framer Motion through `MotionConfigProvider`, GSAP by checking the media query inside `useGSAP`.
-- The site URL comes from `NEXT_PUBLIC_SITE_URL` (fallback `https://jairogonzalez.vercel.app`).
+- The site URL comes from `SITE_URL` in `src/lib/site.ts` (server only; fallback `https://jairo-dev-portafolio.vercel.app`). Import it from there, never redeclare it.
 
 ## Git
 

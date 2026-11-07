@@ -6,10 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { SkipLink } from "@/components/skip-link";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, locales } from "@/i18n/config";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-  "https://jairogonzalez.vercel.app";
+import { SITE_URL } from "@/lib/site";
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
