@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { locales, type Locale } from "@/i18n/config";
+import { locales, type Locale, LOCALE_COOKIE } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 
 interface LocaleToggleProps {
@@ -39,8 +39,7 @@ export function LocaleToggle({ locale, labels }: LocaleToggleProps) {
     const basePathname = stripLocaleFromPathname(pathname);
     const nextPathname = getLocalizedPathname(nextLocale, basePathname);
     const queryString = searchParams.toString();
-
-    document.cookie = `locale=${nextLocale}; path=/; max-age=${365 * 86400}; SameSite=Lax`;
+    document.cookie = `${LOCALE_COOKIE}=${nextLocale}; path=/; max-age=${365 * 86400}; SameSite=Lax`;
     router.replace(queryString ? `${nextPathname}?${queryString}` : nextPathname);
   };
 
