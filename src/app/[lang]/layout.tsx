@@ -1,12 +1,33 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { SkipLink } from "@/components/skip-link";
+import { ThemeProvider } from "@/components/theme-provider";
+import { MotionConfigProvider } from "@/components/motion-config-provider";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, locales } from "@/i18n/config";
 import { SITE_URL } from "@/lib/site";
+import "../globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -98,24 +119,40 @@ export default async function RootLayout({
   };
 
   return (
-    <>
-      <SkipLink label={dictionary.layout.skipLink} />
-      <Header
-        locale={lang}
-        dictionary={dictionary.header}
-        localeLabels={dictionary.localeToggle}
-        themeLabels={dictionary.themeToggle}
-      />
-      <main id="contenido-principal" className="flex-1">
-        {children}
-      </main>
-      <Footer madeWith={dictionary.footer.madeWith} />
-      <Script
-        id={`person-json-ld-${lang}`}
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
-    </>
+    <html
+      lang={lang}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <MotionConfigProvider>
+            <SkipLink label={dictionary.layout.skipLink} />
+            <Header
+              locale={lang}
+              dictionary={dictionary.header}
+              localeLabels={dictionary.localeToggle}
+              themeLabels={dictionary.themeToggle}
+            />
+            <main id="contenido-principal" className="flex-1">
+              {children}
+            </main>
+            <Footer madeWith={dictionary.footer.madeWith} />
+            <Script
+              id={`person-json-ld-${lang}`}
+              type="application/ld+json"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+            />
+          </MotionConfigProvider>
+        </ThemeProvider>
+      </body>
+    </html>
   );
 }
