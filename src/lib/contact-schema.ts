@@ -23,3 +23,15 @@ export const contactSchema = createContactSchema({
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
+
+// Stable error codes returned by POST /api/contact in `error`.
+// The form maps them to localized copy; the API never sends a sentence.
+export const contactErrorCodes = [
+  "invalid_body",
+  "validation",
+  "send_failed",
+  "not_configured",
+  "unexpected",
+] as const;
+
+export type ContactErrorCode = (typeof contactErrorCodes)[number];

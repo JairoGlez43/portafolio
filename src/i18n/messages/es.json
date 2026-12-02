@@ -82,6 +82,7 @@
       "success": "Mensaje enviado. Te respondo pronto.",
       "defaultError": "No se pudo enviar el mensaje.",
       "networkError": "Error de red. Intenta de nuevo.",
+      "notConfiguredError": "El formulario no está disponible ahora mismo. Escríbeme a jairo.front.dev@gmail.com.",
       "validation": {
         "nameMin": "Mínimo 2 caracteres",
         "emailInvalid": "Email no válido",

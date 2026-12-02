@@ -3,7 +3,12 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import { createContactSchema, type ContactInput } from "@/lib/contact-schema";
+import { z } from "zod";
+import {
+  createContactSchema,
+  type ContactErrorCode,
+  type ContactInput,
+} from "@/lib/contact-schema";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -50,7 +55,7 @@ export function Contact({ dictionary }: { dictionary: Dictionary["contact"] }) {
     const contactSchema = createContactSchema(dictionary.form.validation);
     const parsed = contactSchema.safeParse(form);
     if (!parsed.success) {
-      const fieldErrors = parsed.error.flatten().fieldErrors;
+      const fieldErrors = z.flattenError(parsed.error).fieldErrors;
       setErrors({
         name: fieldErrors.name?.[0],
         email: fieldErrors.email?.[0],
@@ -61,30 +66,41 @@ export function Contact({ dictionary }: { dictionary: Dictionary["contact"] }) {
 
     setStatus({ kind: "submitting" });
 
+    // Only a failed fetch (no response at all) is a network error.
+    let res: Response;
     try {
-      const res = await fetch("/api/contact", {
+      res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
-      const data = await res.json();
-
-      if (!res.ok || !data.ok) {
-        setStatus({
-          kind: "error",
-          message: data.error ?? dictionary.form.defaultError,
-        });
-        return;
-      }
-
-      setStatus({ kind: "success" });
-      setForm(initialForm);
     } catch {
+      setStatus({ kind: "error", message: dictionary.form.networkError });
+      return;
+    }
+
+    // A body that is not JSON (e.g. an HTML error page from the host) is null.
+    let data: { ok?: boolean; error?: unknown } | null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+
+    if (!res.ok || !data?.ok) {
+      const notConfigured =
+        data?.error === ("not_configured" satisfies ContactErrorCode);
       setStatus({
         kind: "error",
-        message: dictionary.form.networkError,
+        message: notConfigured
+          ? dictionary.form.notConfiguredError
+          : dictionary.form.defaultError,
       });
+      return;
     }
+
+    setStatus({ kind: "success" });
+    setForm(initialForm);
   }
 
   return (

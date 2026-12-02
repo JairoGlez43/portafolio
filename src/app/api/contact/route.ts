@@ -1,32 +1,40 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { contactSchema } from "@/lib/contact-schema";
+import { z } from "zod";
+import { contactSchema, type ContactErrorCode } from "@/lib/contact-schema";
 
 const TO_EMAIL = "jairo.front.dev@gmail.com";
 const FROM_EMAIL =
   process.env.CONTACT_FROM_EMAIL ?? "Portafolio <onboarding@resend.dev>";
+
+function errorResponse(
+  error: ContactErrorCode,
+  status: number,
+  extra?: {
+    issues: {
+      name?: string[] | undefined;
+      email?: string[] | undefined;
+      message?: string[] | undefined;
+      company?: string[] | undefined;
+    };
+  },
+) {
+  return NextResponse.json({ ok: false, error, ...extra }, { status });
+}
 
 export async function POST(request: Request) {
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json(
-      { ok: false, error: "Cuerpo inválido" },
-      { status: 400 },
-    );
+    return errorResponse("invalid_body", 400);
   }
 
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error: "Validación fallida",
-        issues: parsed.error.flatten().fieldErrors,
-      },
-      { status: 422 },
-    );
+    return errorResponse("validation", 422, {
+      issues: z.flattenError(parsed.error).fieldErrors,
+    });
   }
 
   // Honeypot caught a bot
@@ -47,14 +55,7 @@ export async function POST(request: Request) {
       });
       return NextResponse.json({ ok: true, mock: true });
     }
-    return NextResponse.json(
-      {
-        ok: false,
-        error:
-          "El servicio de email no está configurado todavía. Contáctame directamente por email.",
-      },
-      { status: 503 },
-    );
+    return errorResponse("not_configured", 503);
   }
 
   try {
@@ -78,18 +79,12 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("[contact] Resend error", error);
-      return NextResponse.json(
-        { ok: false, error: "No se pudo enviar el mensaje. Intenta de nuevo." },
-        { status: 502 },
-      );
+      return errorResponse("send_failed", 502);
     }
 
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("[contact] unexpected error", err);
-    return NextResponse.json(
-      { ok: false, error: "Error inesperado al enviar el mensaje." },
-      { status: 500 },
-    );
+    return errorResponse("unexpected", 500);
   }
 }

@@ -82,6 +82,7 @@
       "success": "Message sent. I'll reply soon.",
       "defaultError": "The message could not be sent.",
       "networkError": "Network error. Please try again.",
+      "notConfiguredError": "The form isn't available right now. Email me at jairo.front.dev@gmail.com.",
       "validation": {
         "nameMin": "Minimum 2 characters",
         "emailInvalid": "Invalid email",
