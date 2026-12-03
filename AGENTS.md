@@ -40,6 +40,7 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`. All of `docs/` is g
 - No hard coded UI text: copy goes in `src/i18n/messages/{es,en}.json`, and server components pass the slice a client component needs as a `dictionary` prop.
 - Pages and layouts are server components; only components with motion, state, or browser APIs use `"use client"`.
 - Merge Tailwind classes with `cn()` from `@/lib/utils`. Theme colors are CSS tokens in `globals.css` (`background`, `foreground`, `muted`, `border`, `accent`).
+- Images use `next/image` with `fill` and a `sizes` matching the layout; only the LCP image gets `loading="eager"` (Next 16 deprecates `priority`).
 - Prettier owns formatting (`.prettierrc.json`, default style); ESLint only catches bugs. Line endings are LF on every OS (`.gitattributes`).
 - Entrance motion uses the easing `[0.22, 1, 0.36, 1]` in Framer Motion and `power3.out` in GSAP, with 0.6 to 0.7 s durations. The values repeat inline in each component until shared motion tokens exist.
 - Every animation respects `prefers-reduced-motion`: Framer Motion through `MotionConfigProvider`, GSAP by checking the media query inside `useGSAP`.

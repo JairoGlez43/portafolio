@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps } from "react";
 import { motion } from "framer-motion";
@@ -129,12 +130,13 @@ export function ProjectCard({ locale, project, dictionary }: ProjectCardProps) {
       >
         {/* Cover */}
         <div className="relative aspect-[16/10] overflow-hidden">
-          <img
+          <Image
             src={project.image}
             alt={dictionary.imageAlt.replace("{title}", project.title)}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-            loading="lazy"
-            decoding="async"
+            fill
+            // Grid in sections/projects.tsx: max-w-6xl, px-6, two columns with gap-6 from md
+            sizes="(min-width: 1200px) 564px, (min-width: 768px) calc(50vw - 36px), calc(100vw - 48px)"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
           />
           {/* Top-right status */}
           <div className="absolute top-3 right-3">

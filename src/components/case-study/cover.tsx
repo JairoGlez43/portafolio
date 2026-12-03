@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import type { Project } from "@/content/projects";
 
 export function CaseStudyCover({
@@ -22,12 +23,14 @@ export function CaseStudyCover({
         style={{ ["--accent-glow" as string]: `#${project.accent}` }}
       >
         <div className="relative aspect-[16/10]">
-          <img
+          <Image
             src={project.image}
             alt={alt.replace("{title}", project.title)}
-            className="h-full w-full object-cover"
+            fill
+            // max-w-5xl (1024px) minus px-6 on both sides
+            sizes="(min-width: 1024px) 976px, calc(100vw - 48px)"
+            className="object-cover"
             loading="eager"
-            decoding="async"
           />
           <div
             aria-hidden="true"
