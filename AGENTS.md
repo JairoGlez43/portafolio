@@ -7,6 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ## Stack
 
 - **Language / Runtime**: TypeScript 5 (strict), React 19.2
+- **Node**: 20.9 or newer (the `engines` minimum of Next 16)
 - **Framework**: Next.js 16.2 (App Router, `src/` dir, `@/*` maps to `src/*`)
 - **Key dependencies**: Tailwind CSS 4 (CSS first config in `src/app/globals.css`), Framer Motion 12, GSAP 3 with `@gsap/react`, Zod 4, Resend, next-themes
 - **Package manager**: pnpm
@@ -23,6 +24,7 @@ pnpm install
 pnpm dev     # http://localhost:3000, redirects to /es or /en
 pnpm build
 pnpm lint
+pnpm format  # Prettier, sorts Tailwind classes too (also inside cn()); format:check only checks
 pnpm test    # Vitest unit tests (*.test.ts next to the code); e2e and CI are scope feature 3
 ```
 
@@ -37,6 +39,8 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`. All of `docs/` is g
 - No hard coded UI text: copy goes in `src/i18n/messages/{es,en}.json`, and server components pass the slice a client component needs as a `dictionary` prop.
 - Pages and layouts are server components; only components with motion, state, or browser APIs use `"use client"`.
 - Merge Tailwind classes with `cn()` from `@/lib/utils`. Theme colors are CSS tokens in `globals.css` (`background`, `foreground`, `muted`, `border`, `accent`).
+- Prettier owns formatting (`.prettierrc.json`, default style); ESLint only catches bugs. Line endings are LF on every OS (`.gitattributes`).
+- Entrance motion uses the easing `[0.22, 1, 0.36, 1]` in Framer Motion and `power3.out` in GSAP, with 0.6 to 0.7 s durations. The values repeat inline in each component until shared motion tokens exist.
 - Every animation respects `prefers-reduced-motion`: Framer Motion through `MotionConfigProvider`, GSAP by checking the media query inside `useGSAP`.
 - The site URL comes from `SITE_URL` in `src/lib/site.ts` (server only; fallback `https://jairo-dev-portafolio.vercel.app`). Import it from there, never redeclare it.
 
