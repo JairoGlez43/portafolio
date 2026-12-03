@@ -29,10 +29,11 @@ export function Hero({ dictionary }: { dictionary: Dictionary["hero"] }) {
       const show = { autoAlpha: 1 } as const;
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      tl.fromTo('[data-anim="label"]',
-          { y: 20, autoAlpha: 0 },
-          { y: 0, ...show, duration: 0.6 },
-        )
+      tl.fromTo(
+        '[data-anim="label"]',
+        { y: 20, autoAlpha: 0 },
+        { y: 0, ...show, duration: 0.6 },
+      )
         .fromTo(
           '[data-anim="name-char"]',
           { y: 80, autoAlpha: 0 },
@@ -96,7 +97,7 @@ export function Hero({ dictionary }: { dictionary: Dictionary["hero"] }) {
 
         <h1
           aria-label={name}
-          className="mb-4 text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl"
+          className="mb-4 text-5xl leading-[0.95] font-bold tracking-tight sm:text-7xl lg:text-8xl"
         >
           {chars.map((char, i) => (
             <span
@@ -128,11 +129,11 @@ export function Hero({ dictionary }: { dictionary: Dictionary["hero"] }) {
           <span className="text-foreground">{dictionary.taglineTech[2]}</span>.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center gap-4">
+        <div className="flex flex-col items-center gap-4 sm:flex-row">
           <Link
             data-anim="cta"
             href="#proyectos"
-            className="group inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-foreground px-6 text-sm font-medium text-background transition-all hover:-translate-y-0.5 active:scale-95"
+            className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-foreground px-6 text-sm font-medium text-background transition-all hover:-translate-y-0.5 active:scale-95 sm:w-auto"
           >
             {dictionary.projectsCta}
             <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
@@ -141,7 +142,7 @@ export function Hero({ dictionary }: { dictionary: Dictionary["hero"] }) {
             data-anim="cta"
             href={dictionary.cvHref}
             download={dictionary.cvDownload}
-            className="group inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-md border border-accent/20 bg-accent/5 px-6 text-sm font-medium text-accent transition-all hover:border-accent/40 hover:bg-accent/10 hover:-translate-y-0.5 active:scale-95"
+            className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-md border border-accent/20 bg-accent/5 px-6 text-sm font-medium text-accent transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:bg-accent/10 active:scale-95 sm:w-auto"
           >
             {dictionary.cvCta}
             <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />

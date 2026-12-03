@@ -6,12 +6,12 @@ The `POST /api/contact` route behind the contact form. It validates the message 
 
 ## Key files
 
-| File | Owns |
-|---|---|
-| `src/app/api/contact/route.ts` | The route: validation, honeypot check, Resend send, error responses |
-| `src/lib/contact-schema.ts` | `createContactSchema(messages)`, the Spanish `contactSchema` used by the server, and the `contactErrorCodes` tuple / `ContactErrorCode` type |
-| `src/app/api/contact/route.test.ts` | Vitest tests for every response code (`pnpm test`) |
-| `src/components/sections/contact.tsx` | The client form: validates locally, then posts JSON to the route |
+| File                                  | Owns                                                                                                                                         |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/api/contact/route.ts`        | The route: validation, honeypot check, Resend send, error responses                                                                          |
+| `src/lib/contact-schema.ts`           | `createContactSchema(messages)`, the Spanish `contactSchema` used by the server, and the `contactErrorCodes` tuple / `ContactErrorCode` type |
+| `src/app/api/contact/route.test.ts`   | Vitest tests for every response code (`pnpm test`)                                                                                           |
+| `src/components/sections/contact.tsx` | The client form: validates locally, then posts JSON to the route                                                                             |
 
 ## Conventions
 

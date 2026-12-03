@@ -71,10 +71,7 @@ export default async function CaseStudyPage({
         dictionary={dictionary.caseStudy}
         statusLabels={dictionary.projectCard.status}
       />
-      <CaseStudyCover
-        project={project}
-        alt={dictionary.caseStudy.coverAlt}
-      />
+      <CaseStudyCover project={project} alt={dictionary.caseStudy.coverAlt} />
 
       <div className="mx-auto max-w-3xl px-6 pb-24">
         <CaseStudySection

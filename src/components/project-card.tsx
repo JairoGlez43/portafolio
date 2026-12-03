@@ -137,11 +137,11 @@ export function ProjectCard({ locale, project, dictionary }: ProjectCardProps) {
             decoding="async"
           />
           {/* Top-right status */}
-          <div className="absolute right-3 top-3">
+          <div className="absolute top-3 right-3">
             <StatusBadge status={project.status} labels={dictionary.status} />
           </div>
           {/* Top-left year */}
-          <div className="absolute left-3 top-3 rounded-full border border-border bg-background/80 px-2.5 py-1 font-mono text-xs text-muted-foreground backdrop-blur-sm">
+          <div className="absolute top-3 left-3 rounded-full border border-border bg-background/80 px-2.5 py-1 font-mono text-xs text-muted-foreground backdrop-blur-sm">
             {project.year}
           </div>
           {/* Accent glow on hover */}
@@ -187,7 +187,7 @@ export function ProjectCard({ locale, project, dictionary }: ProjectCardProps) {
             {isLinked ? (
               <span className="inline-flex items-center gap-1.5 transition-colors group-hover:text-foreground">
                 {primary.label}
-                <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 text-muted-foreground">

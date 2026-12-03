@@ -10,7 +10,8 @@ function requestTo(
 ) {
   const headers = new Headers();
   if (cookie !== undefined) headers.set("cookie", `locale=${cookie}`);
-  if (acceptLanguage !== undefined) headers.set("accept-language", acceptLanguage);
+  if (acceptLanguage !== undefined)
+    headers.set("accept-language", acceptLanguage);
   return new NextRequest(`${ORIGIN}${path}`, { headers });
 }
 
@@ -73,7 +74,9 @@ describe("proxy: without a valid cookie, Accept-Language decides", () => {
 describe("proxy: an unsupported cookie is ignored", () => {
   // covers: AC-3
   it("ignores locale=fr and uses Accept-Language instead", () => {
-    const res = proxy(requestTo("/", { cookie: "fr", acceptLanguage: "en-US" }));
+    const res = proxy(
+      requestTo("/", { cookie: "fr", acceptLanguage: "en-US" }),
+    );
     expect(redirectTarget(res).pathname).toBe("/en");
   });
 

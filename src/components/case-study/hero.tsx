@@ -62,7 +62,7 @@ export function CaseStudyHero({
       <motion.h1
         variants={fadeUp}
         transition={transition}
-        className="mt-6 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl"
+        className="mt-6 text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl"
       >
         {project.title}
       </motion.h1>
@@ -103,7 +103,7 @@ export function CaseStudyHero({
                 className="group inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted"
               >
                 {link.label}
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             ))}
           </div>

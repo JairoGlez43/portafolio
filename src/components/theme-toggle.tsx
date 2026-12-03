@@ -32,12 +32,12 @@ export function ThemeToggle({ labels }: ThemeToggleProps) {
       {/* Both icons render to avoid hydration mismatch; opacity swaps after mount */}
       <Sun
         className={`h-4 w-4 transition-opacity ${
-          mounted && isDark ? "opacity-0 absolute" : "opacity-100"
+          mounted && isDark ? "absolute opacity-0" : "opacity-100"
         }`}
       />
       <Moon
         className={`h-4 w-4 transition-opacity ${
-          mounted && isDark ? "opacity-100" : "opacity-0 absolute"
+          mounted && isDark ? "opacity-100" : "absolute opacity-0"
         }`}
       />
     </button>

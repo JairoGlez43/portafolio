@@ -2,13 +2,11 @@ import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale, locales, LOCALE_COOKIE } from "@/i18n/config";
 
 function getPreferredLocale(request: NextRequest) {
-  
-  
-    const cookieLocale = request.cookies.get(LOCALE_COOKIE)?.value;
-    if (cookieLocale && isLocale(cookieLocale)) {
-      return cookieLocale;
-    }
-  
+  const cookieLocale = request.cookies.get(LOCALE_COOKIE)?.value;
+  if (cookieLocale && isLocale(cookieLocale)) {
+    return cookieLocale;
+  }
+
   const acceptLanguage = request.headers.get("accept-language") ?? "";
   const preferredLocales = acceptLanguage
     .split(",")

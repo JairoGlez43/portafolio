@@ -7,12 +7,9 @@ describe("isLocale", () => {
   });
 
   // covers: AC-3 (only a value isLocale accepts may reach a redirect URL)
-  it.each(["fr", "", "EN", "//evil.com", "en-US"])(
-    "rejects %j",
-    (value) => {
-      expect(isLocale(value)).toBe(false);
-    },
-  );
+  it.each(["fr", "", "EN", "//evil.com", "en-US"])("rejects %j", (value) => {
+    expect(isLocale(value)).toBe(false);
+  });
 });
 
 describe("LOCALE_COOKIE", () => {

@@ -9,7 +9,8 @@ import es from "@/i18n/messages/es.json";
 
 export default function NotFound() {
   const params = useParams<{ lang?: string }>();
-  const locale = params.lang && isLocale(params.lang) ? params.lang : defaultLocale;
+  const locale =
+    params.lang && isLocale(params.lang) ? params.lang : defaultLocale;
   const dictionary = { en, es }[locale].notFound;
 
   return (

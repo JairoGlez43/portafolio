@@ -30,7 +30,8 @@ export function About({ dictionary }: { dictionary: Dictionary["about"] }) {
             transition={transition}
             className="mb-4 font-mono text-sm text-muted-foreground"
           >
-            <span className="text-accent text-base">·</span> {dictionary.eyebrow}
+            <span className="text-base text-accent">·</span>{" "}
+            {dictionary.eyebrow}
           </motion.p>
           <motion.h2
             variants={fadeUp}
@@ -43,7 +44,11 @@ export function About({ dictionary }: { dictionary: Dictionary["about"] }) {
 
           <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
             {dictionary.paragraphs.map((paragraph) => (
-              <motion.p key={paragraph} variants={fadeUp} transition={transition}>
+              <motion.p
+                key={paragraph}
+                variants={fadeUp}
+                transition={transition}
+              >
                 {paragraph}
               </motion.p>
             ))}

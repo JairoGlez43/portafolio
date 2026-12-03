@@ -32,11 +32,9 @@ export default async function Image({
 
   if (!project) {
     return new ImageResponse(
-      (
-        <div style={{ fontSize: 48, color: "white", background: "#0a0a0a" }}>
-          {dictionary.caseStudy.og.notFound}
-        </div>
-      ),
+      <div style={{ fontSize: 48, color: "white", background: "#0a0a0a" }}>
+        {dictionary.caseStudy.og.notFound}
+      </div>,
       { ...size },
     );
   }
@@ -44,86 +42,84 @@ export default async function Image({
   const accent = `#${project.accent}`;
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        padding: 80,
+        background: `radial-gradient(60% 60% at 30% 20%, ${accent}40, transparent 70%), #0a0a0a`,
+        color: "#fafafa",
+        fontFamily: "system-ui, sans-serif",
+      }}
+    >
       <div
         style={{
-          width: "100%",
-          height: "100%",
           display: "flex",
-          flexDirection: "column",
           justifyContent: "space-between",
-          padding: 80,
-          background: `radial-gradient(60% 60% at 30% 20%, ${accent}40, transparent 70%), #0a0a0a`,
-          color: "#fafafa",
-          fontFamily: "system-ui, sans-serif",
+          alignItems: "center",
+          fontFamily: "monospace",
+          fontSize: 22,
+          color: "#94a3b8",
+          letterSpacing: 4,
         }}
       >
+        <div style={{ display: "flex" }}>{dictionary.caseStudy.og.label}</div>
+        <div style={{ display: "flex" }}>{project.year}</div>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         <div
           style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
+            fontSize: 28,
+            color: accent,
             fontFamily: "monospace",
-            fontSize: 22,
-            color: "#94a3b8",
-            letterSpacing: 4,
+            display: "flex",
           }}
         >
-          <div style={{ display: "flex" }}>{dictionary.caseStudy.og.label}</div>
-          <div style={{ display: "flex" }}>{project.year}</div>
+          {project.title.toLowerCase()}
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div
-            style={{
-              fontSize: 28,
-              color: accent,
-              fontFamily: "monospace",
-              display: "flex",
-            }}
-          >
-            {project.title.toLowerCase()}
-          </div>
-          <div
-            style={{
-              fontSize: 80,
-              fontWeight: 800,
-              lineHeight: 1.05,
-              letterSpacing: -2,
-              maxWidth: 980,
-              display: "flex",
-            }}
-          >
-            {project.subtitle}
-          </div>
-        </div>
-
         <div
           style={{
+            fontSize: 80,
+            fontWeight: 800,
+            lineHeight: 1.05,
+            letterSpacing: -2,
+            maxWidth: 980,
             display: "flex",
-            gap: 12,
-            flexWrap: "wrap",
-            fontSize: 22,
-            fontFamily: "monospace",
-            color: "#94a3b8",
           }}
         >
-          {project.stack.slice(0, 6).map((tech) => (
-            <div
-              key={tech}
-              style={{
-                display: "flex",
-                padding: "8px 16px",
-                border: "1px solid #27272a",
-                borderRadius: 8,
-              }}
-            >
-              {tech}
-            </div>
-          ))}
+          {project.subtitle}
         </div>
       </div>
-    ),
+
+      <div
+        style={{
+          display: "flex",
+          gap: 12,
+          flexWrap: "wrap",
+          fontSize: 22,
+          fontFamily: "monospace",
+          color: "#94a3b8",
+        }}
+      >
+        {project.stack.slice(0, 6).map((tech) => (
+          <div
+            key={tech}
+            style={{
+              display: "flex",
+              padding: "8px 16px",
+              border: "1px solid #27272a",
+              borderRadius: 8,
+            }}
+          >
+            {tech}
+          </div>
+        ))}
+      </div>
+    </div>,
     { ...size },
   );
 }

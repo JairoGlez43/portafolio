@@ -6,14 +6,14 @@ Locale config, dictionary loading, and every piece of localized copy, including 
 
 ## Key files
 
-| File | Owns |
-|---|---|
-| `src/i18n/config.ts` | `locales` (`en`, `es`), `defaultLocale` (`es`), the `isLocale` type guard, and `LOCALE_COOKIE` |
-| `src/proxy.ts` | Redirects paths without a locale prefix to the cookie locale, else the `Accept-Language` match (its local `getPreferredLocale`), else `es` |
-| `src/i18n/dictionaries.ts` | `getDictionary(locale)` and the `Dictionary` type; `server-only` |
-| `src/i18n/messages/es.json` | Spanish copy; also the source of the `Dictionary` type |
-| `src/i18n/messages/en.json` | English copy, same shape as `es.json` |
-| `src/content/projects.ts` | `Project` and `CaseStudy` types, plus lookup helpers (by slug, featured, case study neighbors) |
+| File                        | Owns                                                                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/i18n/config.ts`        | `locales` (`en`, `es`), `defaultLocale` (`es`), the `isLocale` type guard, and `LOCALE_COOKIE`                                             |
+| `src/proxy.ts`              | Redirects paths without a locale prefix to the cookie locale, else the `Accept-Language` match (its local `getPreferredLocale`), else `es` |
+| `src/i18n/dictionaries.ts`  | `getDictionary(locale)` and the `Dictionary` type; `server-only`                                                                           |
+| `src/i18n/messages/es.json` | Spanish copy; also the source of the `Dictionary` type                                                                                     |
+| `src/i18n/messages/en.json` | English copy, same shape as `es.json`                                                                                                      |
+| `src/content/projects.ts`   | `Project` and `CaseStudy` types, plus lookup helpers (by slug, featured, case study neighbors)                                             |
 
 ## Conventions
 

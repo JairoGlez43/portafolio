@@ -61,9 +61,55 @@
     ],
     "stackLabel": "Technical stack",
     "skillGroups": [
-      { "label": "Core", "items": ["JavaScript", "TypeScript", "React 18/19", "Next.js", "Tailwind CSS", "Radix UI", "shadcn/ui", "Framer Motion", "GSAP", "SWR", "React Hook Form", "Git", "Vercel", "Figma"] },
-      { "label": "Hands-on experience", "items": ["Supabase", "Stripe", "Appwrite", "AWS S3", "Prisma", "PostgreSQL", "Node.js", "Express", "MongoDB", "next-intl", "Turborepo", "SEO", "Core Web Vitals"] },
-      { "label": "Familiar with", "items": ["Vitest", "React Testing Library", "Zustand", "Redux", "Docker", "CI/CD", "Agile/Scrum"] }
+      {
+        "label": "Core",
+        "items": [
+          "JavaScript",
+          "TypeScript",
+          "React 18/19",
+          "Next.js",
+          "Tailwind CSS",
+          "Radix UI",
+          "shadcn/ui",
+          "Framer Motion",
+          "GSAP",
+          "SWR",
+          "React Hook Form",
+          "Git",
+          "Vercel",
+          "Figma"
+        ]
+      },
+      {
+        "label": "Hands-on experience",
+        "items": [
+          "Supabase",
+          "Stripe",
+          "Appwrite",
+          "AWS S3",
+          "Prisma",
+          "PostgreSQL",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "next-intl",
+          "Turborepo",
+          "SEO",
+          "Core Web Vitals"
+        ]
+      },
+      {
+        "label": "Familiar with",
+        "items": [
+          "Vitest",
+          "React Testing Library",
+          "Zustand",
+          "Redux",
+          "Docker",
+          "CI/CD",
+          "Agile/Scrum"
+        ]
+      }
     ]
   },
   "contact": {
@@ -110,7 +156,10 @@
     "role": "Role",
     "coverAlt": "Screenshot of {title}",
     "sections": {
-      "challenge": { "label": "the challenge", "title": "What needed to be solved?" },
+      "challenge": {
+        "label": "the challenge",
+        "title": "What needed to be solved?"
+      },
       "solution": { "label": "the solution", "title": "How I approached it" },
       "outcome": { "label": "outcome", "title": "What this project delivered" },
       "decisions": { "label": "technical decisions", "title": "What mattered" },
@@ -143,7 +192,17 @@
         "year": "2025",
         "role": "Frontend Developer · in collaboration with a senior dev who led the backend",
         "status": "live",
-        "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Stripe", "Prisma", "Framer Motion", "i18n", "Vercel"],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "Supabase",
+          "Stripe",
+          "Prisma",
+          "Framer Motion",
+          "i18n",
+          "Vercel"
+        ],
         "description": "A yacht charter platform in production for a real business in Miami: a multi-language catalog (EN/ES), an admin panel, and a full booking flow with Stripe payments. I built the frontend and the animations, working in collaboration with a senior developer who led the backend.",
         "highlights": [
           "Multi-language catalog (EN/ES) with SEO optimized for local discovery",
@@ -154,15 +213,32 @@
         "image": "/projects/yacht-miami-experience.jpg",
         "accent": "2a9d8f",
         "featured": true,
-        "links": [{ "label": "See live", "href": "https://www.yachtmiamiexperience.com/" }],
+        "links": [
+          {
+            "label": "See live",
+            "href": "https://www.yachtmiamiexperience.com/"
+          }
+        ],
         "caseStudy": {
           "challenge": "Give a real Miami yacht charter business a production web presence that felt premium and trustworthy while handling a real booking and payment flow, in two languages, without sacrificing mobile speed.",
           "solution": "I built the frontend end to end — the multi-language catalog, the booking flow, and the admin panel — and integrated Stripe for payments and Supabase for auth and media, working closely with a senior developer who led the backend architecture.",
           "decisions": [
-            { "title": "Booking flow with Stripe", "body": "I implemented the checkout and payment flow with Stripe, keeping the UI clear and reassuring at every step so users could complete a real booking with confidence." },
-            { "title": "Multi-language catalog (EN/ES)", "body": "I structured the catalog and content for two languages with SEO optimized for local searches, so the business could reach both local and international clients." },
-            { "title": "Supabase for auth and storage", "body": "I used Supabase for authentication and media storage, and Prisma over PostgreSQL for typed data access, collaborating with the senior developer on the data model." },
-            { "title": "Premium narrative and performance", "body": "I designed a cohesive premium experience with Framer Motion animations that stay smooth on mobile, and optimized metadata and asset loading for speed." }
+            {
+              "title": "Booking flow with Stripe",
+              "body": "I implemented the checkout and payment flow with Stripe, keeping the UI clear and reassuring at every step so users could complete a real booking with confidence."
+            },
+            {
+              "title": "Multi-language catalog (EN/ES)",
+              "body": "I structured the catalog and content for two languages with SEO optimized for local searches, so the business could reach both local and international clients."
+            },
+            {
+              "title": "Supabase for auth and storage",
+              "body": "I used Supabase for authentication and media storage, and Prisma over PostgreSQL for typed data access, collaborating with the senior developer on the data model."
+            },
+            {
+              "title": "Premium narrative and performance",
+              "body": "I designed a cohesive premium experience with Framer Motion animations that stay smooth on mobile, and optimized metadata and asset loading for speed."
+            }
           ],
           "outcome": "The platform is live in production for a real business, taking real bookings and payments — my strongest example of shipping a complete commercial product as the frontend lead alongside a senior backend developer."
         }
@@ -174,7 +250,17 @@
         "year": "2024",
         "role": "Frontend Developer",
         "status": "live",
-        "stack": ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion", "tsparticles", "Radix UI", "Appwrite", "AWS S3"],
+        "stack": [
+          "Next.js 15",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "Framer Motion",
+          "tsparticles",
+          "Radix UI",
+          "Appwrite",
+          "AWS S3"
+        ],
         "description": "An event promotion and management platform with a strong visual layer: interactive particle animations, smooth page transitions, and a content-management system backed by Appwrite. All media is served from AWS S3 with intelligent preloading. In production for a real business.",
         "highlights": [
           "Particle animations with tsparticles synchronized to scroll",
@@ -185,15 +271,29 @@
         "image": "/projects/cubanparty.jpg",
         "accent": "f472b6",
         "featured": true,
-        "links": [{ "label": "See live", "href": "https://www.cubanparty.uy/" }],
+        "links": [
+          { "label": "See live", "href": "https://www.cubanparty.uy/" }
+        ],
         "caseStudy": {
           "challenge": "Create a memorable visual experience for an events platform without sacrificing performance on mobile devices, where most of the audience visits. The challenge was integrating complex particle animations with real-time data without frame drops.",
           "solution": "I combined tsparticles for background effects (with lightweight presets on mobile) and Framer Motion for UI transitions, clearly separating decorative animation from interactive motion. Data management with Appwrite + SWR keeps the app reactive without a custom backend.",
           "decisions": [
-            { "title": "Adaptive particle system", "body": "I implemented device capability detection to reduce particles and disable interactivity on mobile, keeping a consistent 60fps even on mid-range devices." },
-            { "title": "Appwrite as BaaS", "body": "I chose Appwrite over Firebase for its relational data model, cacheable REST API, and SDK that integrates cleanly with SWR for real-time data." },
-            { "title": "Layout animations with Framer Motion", "body": "I used layoutId for shared transitions between event lists and detail views, creating a cinematic feel without a performance penalty." },
-            { "title": "AWS S3 + on-the-fly transformations", "body": "I combined S3 with image transformations at the edge to serve modern formats (AVIF/WebP) based on the user's browser, reducing average image weight by 70%." }
+            {
+              "title": "Adaptive particle system",
+              "body": "I implemented device capability detection to reduce particles and disable interactivity on mobile, keeping a consistent 60fps even on mid-range devices."
+            },
+            {
+              "title": "Appwrite as BaaS",
+              "body": "I chose Appwrite over Firebase for its relational data model, cacheable REST API, and SDK that integrates cleanly with SWR for real-time data."
+            },
+            {
+              "title": "Layout animations with Framer Motion",
+              "body": "I used layoutId for shared transitions between event lists and detail views, creating a cinematic feel without a performance penalty."
+            },
+            {
+              "title": "AWS S3 + on-the-fly transformations",
+              "body": "I combined S3 with image transformations at the edge to serve modern formats (AVIF/WebP) based on the user's browser, reducing average image weight by 70%."
+            }
           ],
           "outcome": "The platform achieved Lighthouse Performance 90+ on mobile despite the animations, and became a portfolio piece showing that performance and visual design can work together."
         }
@@ -205,7 +305,18 @@
         "year": "2024 — Present",
         "role": "Frontend Developer",
         "status": "private",
-        "stack": ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Radix UI", "Framer Motion", "next-intl", "Zustand", "SWR", "Turborepo"],
+        "stack": [
+          "Next.js",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "Radix UI",
+          "Framer Motion",
+          "next-intl",
+          "Zustand",
+          "SWR",
+          "Turborepo"
+        ],
         "description": "A multi-tenant SaaS platform that lets event, hospitality, and service businesses launch their own site in minutes. I built the frontend UI teamed with a senior developer: customer dashboard, global admin panel, public landing page, and a customizable template system serving multiple tenants from a single codebase.",
         "highlights": [
           "Monorepo with 3 frontend apps and shared packages (UI, auth, queries, emails)",
@@ -220,10 +331,22 @@
           "challenge": "Build the frontend of a multi-tenant SaaS from scratch, allowing three very different verticals (events, hospitality, and services) to offer a personalized end-user experience without duplicating code, while keeping accessibility and performance at an enterprise-product level.",
           "solution": "Teamed with a senior developer, I helped build a Turborepo monorepo architecture with three independent applications (customer dashboard, global admin, and landing page) sharing UI, authentication, query, and email-template packages. The template system lets each tenant customize colors, typography, language, and content blocks without touching code.",
           "decisions": [
-            { "title": "UI composition with Radix + shadcn/ui", "body": "I built an accessible component system (WAI-ARIA) reused across the 3 apps, with semantic CSS-variable tokens to support tenant theming at runtime without recompilation." },
-            { "title": "Internationalization with next-intl", "body": "I integrated next-intl with subdomain segmentation to serve different languages depending on each tenant's region, with automatic fallback and pluralization support." },
-            { "title": "Customizable template system", "body": "I built a template layer that lets each tenant configure theme, content blocks, and language, so a new business can launch without engineering work." },
-            { "title": "End-to-end typing", "body": "I shared API-generated types across the frontend apps, eliminating contract errors and giving full autocomplete for every call." }
+            {
+              "title": "UI composition with Radix + shadcn/ui",
+              "body": "I built an accessible component system (WAI-ARIA) reused across the 3 apps, with semantic CSS-variable tokens to support tenant theming at runtime without recompilation."
+            },
+            {
+              "title": "Internationalization with next-intl",
+              "body": "I integrated next-intl with subdomain segmentation to serve different languages depending on each tenant's region, with automatic fallback and pluralization support."
+            },
+            {
+              "title": "Customizable template system",
+              "body": "I built a template layer that lets each tenant configure theme, content blocks, and language, so a new business can launch without engineering work."
+            },
+            {
+              "title": "End-to-end typing",
+              "body": "I shared API-generated types across the frontend apps, eliminating contract errors and giving full autocomplete for every call."
+            }
           ],
           "outcome": "The product supports multiple tenants with a modular architecture that makes it possible to add new verticals in days, not weeks. Still in active development ahead of its public launch."
         }
@@ -235,7 +358,14 @@
         "year": "2025",
         "role": "Frontend Developer",
         "status": "live",
-        "stack": ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "MongoDB", "Vercel"],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "MongoDB",
+          "Vercel"
+        ],
         "description": "A personal project: an events platform for developers built with the latest Next.js features (App Router, Server Components) and MongoDB persistence, with a simple and fast experience for both users and content management.",
         "highlights": [
           "Fast event discovery with filters and a clean interface",
@@ -247,8 +377,14 @@
         "accent": "3b82f6",
         "featured": true,
         "links": [
-          { "label": "See live", "href": "https://devevents-next-mongodb.vercel.app/" },
-          { "label": "Code on GitHub", "href": "https://github.com/JairoGlez43/dev-events.git" }
+          {
+            "label": "See live",
+            "href": "https://devevents-next-mongodb.vercel.app/"
+          },
+          {
+            "label": "Code on GitHub",
+            "href": "https://github.com/JairoGlez43/dev-events.git"
+          }
         ]
       },
       {
@@ -271,7 +407,10 @@
         "featured": true,
         "links": [
           { "label": "See live", "href": "https://mojitos-bar.vercel.app/" },
-          { "label": "Code on GitHub", "href": "https://github.com/JairoGlez43/Mojitos-Bar.git" }
+          {
+            "label": "Code on GitHub",
+            "href": "https://github.com/JairoGlez43/Mojitos-Bar.git"
+          }
         ]
       },
       {
@@ -281,7 +420,15 @@
         "year": "2024",
         "role": "Frontend Developer",
         "status": "private",
-        "stack": ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS v4", "Radix UI", "React Hook Form", "date-fns"],
+        "stack": [
+          "Next.js 15",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "Radix UI",
+          "React Hook Form",
+          "date-fns"
+        ],
         "description": "Dashboard for managing and visualizing crypto token transactions. Complex forms with real-time validation, price evolution charts, and responsive design optimized for long sessions on large screens.",
         "highlights": [
           "Multi-step forms with React Hook Form and instant validation",

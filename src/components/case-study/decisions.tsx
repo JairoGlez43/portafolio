@@ -9,7 +9,11 @@ interface DecisionsProps {
   title: string;
 }
 
-export function CaseStudyDecisions({ decisions, label, title }: DecisionsProps) {
+export function CaseStudyDecisions({
+  decisions,
+  label,
+  title,
+}: DecisionsProps) {
   return (
     <motion.section
       initial={{ y: 24, opacity: 0 }}
@@ -19,7 +23,7 @@ export function CaseStudyDecisions({ decisions, label, title }: DecisionsProps) 
       className="mt-20"
     >
       <p className="mb-3 font-mono text-sm text-muted-foreground">
-        <span className="text-accent text-base">·</span> {label}
+        <span className="text-base text-accent">·</span> {label}
       </p>
       <h2 className="mb-10 text-3xl font-bold tracking-tight sm:text-4xl">
         {title}
@@ -39,7 +43,7 @@ export function CaseStudyDecisions({ decisions, label, title }: DecisionsProps) 
             }}
             className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-l border-border pl-5"
           >
-            <span className="row-span-2 font-mono text-2xl font-bold tabular-nums text-accent">
+            <span className="row-span-2 font-mono text-2xl font-bold text-accent tabular-nums">
               {String(idx + 1).padStart(2, "0")}
             </span>
             <h3 className="text-xl font-semibold tracking-tight">

@@ -36,11 +36,11 @@ Open [http://localhost:3000](http://localhost:3000); you will be redirected to `
 
 ## Environment variables
 
-| Variable | Required | Purpose |
-|---|---|---|
-| `RESEND_API_KEY` | In production | Sends contact form emails. Without it, development runs in mock mode (the message is only logged) and production answers 503. |
-| `CONTACT_FROM_EMAIL` | No | Verified sender address. Defaults to `Portafolio <onboarding@resend.dev>`. |
-| `SITE_URL` | No | Public site URL used for metadata, the sitemap and `robots.txt`. Defaults to the production URL. |
+| Variable             | Required      | Purpose                                                                                                                       |
+| -------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`     | In production | Sends contact form emails. Without it, development runs in mock mode (the message is only logged) and production answers 503. |
+| `CONTACT_FROM_EMAIL` | No            | Verified sender address. Defaults to `Portafolio <onboarding@resend.dev>`.                                                    |
+| `SITE_URL`           | No            | Public site URL used for metadata, the sitemap and `robots.txt`. Defaults to the production URL.                              |
 
 ## Project structure
 
@@ -62,9 +62,9 @@ All copy, including project and case study content, lives in `src/i18n/messages/
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `pnpm dev` | Start the development server |
-| `pnpm build` | Create a production build |
-| `pnpm start` | Serve the production build |
-| `pnpm lint` | Run ESLint |
+| Command      | What it does                 |
+| ------------ | ---------------------------- |
+| `pnpm dev`   | Start the development server |
+| `pnpm build` | Create a production build    |
+| `pnpm start` | Serve the production build   |
+| `pnpm lint`  | Run ESLint                   |

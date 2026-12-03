@@ -18,7 +18,9 @@ function stripLocaleFromPathname(pathname: string) {
 
   if (firstSegment && locales.includes(firstSegment as Locale)) {
     const pathWithoutLocale = `/${segments.slice(2).join("/")}`;
-    return pathWithoutLocale === "/" ? "/" : pathWithoutLocale.replace(/\/$/, "");
+    return pathWithoutLocale === "/"
+      ? "/"
+      : pathWithoutLocale.replace(/\/$/, "");
   }
 
   return pathname || "/";
@@ -40,7 +42,9 @@ export function LocaleToggle({ locale, labels }: LocaleToggleProps) {
     const nextPathname = getLocalizedPathname(nextLocale, basePathname);
     const queryString = searchParams.toString();
     document.cookie = `${LOCALE_COOKIE}=${nextLocale}; path=/; max-age=${365 * 86400}; SameSite=Lax`;
-    router.replace(queryString ? `${nextPathname}?${queryString}` : nextPathname);
+    router.replace(
+      queryString ? `${nextPathname}?${queryString}` : nextPathname,
+    );
   };
 
   return (
@@ -50,7 +54,7 @@ export function LocaleToggle({ locale, labels }: LocaleToggleProps) {
         aria-label={labels.switchToEnglish}
         onClick={() => toggleLocale("en")}
         className={cn(
-          "h-7 rounded px-2.5 font-mono uppercase text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+          "h-7 rounded px-2.5 font-mono text-muted-foreground uppercase transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
           locale === "en" && "bg-background text-foreground shadow-sm",
         )}
       >
@@ -61,7 +65,7 @@ export function LocaleToggle({ locale, labels }: LocaleToggleProps) {
         aria-label={labels.switchToSpanish}
         onClick={() => toggleLocale("es")}
         className={cn(
-          "h-7 rounded px-2.5 font-mono uppercase text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+          "h-7 rounded px-2.5 font-mono text-muted-foreground uppercase transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
           locale === "es" && "bg-background text-foreground shadow-sm",
         )}
       >
