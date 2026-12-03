@@ -8,7 +8,8 @@ Locale config, dictionary loading, and every piece of localized copy, including 
 
 | File | Owns |
 |---|---|
-| `src/i18n/config.ts` | `locales` (`en`, `es`), `defaultLocale` (`es`), and the `isLocale` type guard |
+| `src/i18n/config.ts` | `locales` (`en`, `es`), `defaultLocale` (`es`), the `isLocale` type guard, and `LOCALE_COOKIE` |
+| `src/proxy.ts` | Redirects paths without a locale prefix to the cookie locale, else the `Accept-Language` match (its local `getPreferredLocale`), else `es` |
 | `src/i18n/dictionaries.ts` | `getDictionary(locale)` and the `Dictionary` type; `server-only` |
 | `src/i18n/messages/es.json` | Spanish copy; also the source of the `Dictionary` type |
 | `src/i18n/messages/en.json` | English copy, same shape as `es.json` |
@@ -21,6 +22,7 @@ Locale config, dictionary loading, and every piece of localized copy, including 
 - Projects live in `projects.items` of each message file. A project gets a case study page only when it has a `caseStudy` object.
 - Slugs read from `es.json` (the default locale) drive `generateStaticParams` and the sitemap, so every slug must exist with the same value in both files.
 - Project images are paths under `public/projects/`.
+- The `locale` cookie (name from `LOCALE_COOKIE`; path `/`, one year, `SameSite=Lax`) is written only by `src/components/locale-toggle.tsx`. Visiting `/es/...` or `/en/...` directly never writes it. The proxy accepts its value only after `isLocale` does, so a crafted cookie never reaches the redirect URL.
 - Adding a locale touches four places: `locales` in `config.ts`, a new message file, a loader in `dictionaries.ts`, and `alternates.languages` in `src/app/[lang]/layout.tsx`.
 
 ## Gotchas
