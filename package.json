@@ -9,8 +9,13 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run"
   },
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "pnpm@10.13.1",
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "class-variance-authority": "^0.7.1",
