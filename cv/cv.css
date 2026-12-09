@@ -1,0 +1,66 @@
+/* Shared print styles for cv.es.html and cv.en.html. pnpm cv prints both. */
+@page {
+  size: A4;
+  margin: 10mm 13mm;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9pt;
+  line-height: 1.32;
+  color: #1a1a1a;
+  background: #fff;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+/* A line break at a hyphen drops it from the extracted text, so an ATS
+   would read "jairodev-portafolio" or "endto-end". Keep these whole. */
+a,
+.nowrap {
+  white-space: nowrap;
+}
+h1 {
+  font-size: 19pt;
+  letter-spacing: 0.01em;
+}
+.headline {
+  font-size: 11pt;
+  font-weight: bold;
+  color: #2b4c7e;
+  margin-top: 1mm;
+}
+.contact {
+  margin-top: 1.5mm;
+}
+h2 {
+  font-size: 10pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #2b4c7e;
+  border-bottom: 0.6pt solid #2b4c7e;
+  padding-bottom: 0.6mm;
+  margin: 3.2mm 0 1.4mm;
+}
+h3 {
+  font-size: 9.8pt;
+  margin-top: 1.6mm;
+}
+h3 .dates {
+  font-weight: normal;
+  color: #444;
+}
+ul {
+  padding-left: 4.5mm;
+}
+li {
+  margin-top: 0.5mm;
+}
+p + p {
+  margin-top: 0.5mm;
+}
