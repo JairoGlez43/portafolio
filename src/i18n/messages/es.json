@@ -84,9 +84,7 @@
         "label": "Experiencia práctica",
         "items": [
           "Supabase",
-          "Stripe",
           "Appwrite",
-          "AWS S3",
           "Prisma",
           "PostgreSQL",
           "Node.js",
@@ -196,19 +194,18 @@
           "Next.js",
           "TypeScript",
           "Tailwind CSS",
-          "Supabase",
-          "Stripe",
           "Prisma",
+          "PostgreSQL",
           "Framer Motion",
           "i18n",
           "Vercel"
         ],
-        "description": "Plataforma de alquiler de yates en producción para un negocio real de Miami: catálogo multi-idioma (EN/ES), panel de administración y flujo completo de reservas con pagos vía Stripe. Construí el frontend y las animaciones, trabajando en colaboración con un desarrollador senior que llevó el backend.",
+        "description": "Plataforma de alquiler de yates en producción para un negocio real de Miami, con catálogo multi-idioma (EN/ES), panel de administración y reservas con pagos. Desarrollé la interfaz y las animaciones e hice tareas y correcciones en el backend; el backend, el panel de administración y los pagos los llevó un desarrollador senior.",
         "highlights": [
-          "Catálogo multi-idioma (EN/ES) con SEO optimizado para búsquedas locales",
-          "Flujo de reservas integrado con pagos de Stripe",
-          "Panel de administración para gestionar el catálogo y las reservas",
-          "Autenticación y almacenamiento de medios con Supabase; animaciones fluidas con Framer Motion"
+          "Interfaz multi-idioma (EN/ES) con SEO para búsquedas locales",
+          "Animaciones fluidas en móvil con Framer Motion",
+          "Tareas y correcciones en el backend con Prisma sobre PostgreSQL",
+          "Trabajo en equipo con un desarrollador senior, responsable del backend, el panel de administración y los pagos"
         ],
         "image": "/projects/yacht-miami-experience.jpg",
         "accent": "2a9d8f",
@@ -221,19 +218,15 @@
         ],
         "caseStudy": {
           "challenge": "Dar a un negocio real de alquiler de yates en Miami una presencia web en producción que transmitiera un aire premium y de confianza, gestionando un flujo real de reservas y pagos, en dos idiomas y sin sacrificar la velocidad en móvil.",
-          "solution": "Construí el frontend de principio a fin — el catálogo multi-idioma, el flujo de reservas y el panel de administración — e integré Stripe para los pagos y Supabase para autenticación y medios, trabajando de forma cercana con un desarrollador senior que llevó la arquitectura del backend.",
+          "solution": "Construí la interfaz bilingüe y las animaciones, e hice tareas y correcciones en el backend con Prisma sobre PostgreSQL, trabajando de forma cercana con un desarrollador senior que llevó la arquitectura del backend, el panel de administración y la integración de pagos.",
           "decisions": [
-            {
-              "title": "Flujo de reservas con Stripe",
-              "body": "Implementé el checkout y el flujo de pago con Stripe, manteniendo una UI clara y tranquilizadora en cada paso para que el usuario completara una reserva real con confianza."
-            },
             {
               "title": "Catálogo multi-idioma (EN/ES)",
               "body": "Estructuré el catálogo y el contenido para dos idiomas con SEO optimizado para búsquedas locales, para que el negocio llegara tanto a clientes locales como internacionales."
             },
             {
-              "title": "Supabase para auth y almacenamiento",
-              "body": "Usé Supabase para autenticación y almacenamiento de medios, y Prisma sobre PostgreSQL para el acceso a datos tipado, colaborando con el desarrollador senior en el modelo de datos."
+              "title": "Colaboración con el backend",
+              "body": "Hice tareas y correcciones en el backend y revisaba los datos con Prisma sobre PostgreSQL, coordinándome con el desarrollador senior, responsable de la arquitectura, el panel de administración y los pagos."
             },
             {
               "title": "Narrativa premium y rendimiento",
@@ -248,7 +241,7 @@
         "title": "CubanParty",
         "subtitle": "Plataforma de eventos con animaciones interactivas",
         "year": "2024",
-        "role": "Desarrollador Frontend",
+        "role": "Desarrollador Frontend · en equipo con un desarrollador senior",
         "status": "live",
         "stack": [
           "Next.js 15",
@@ -258,15 +251,13 @@
           "Framer Motion",
           "tsparticles",
           "Radix UI",
-          "Appwrite",
-          "AWS S3"
+          "Appwrite"
         ],
-        "description": "Plataforma de promoción y gestión de eventos con un fuerte componente visual: animaciones interactivas de partículas, transiciones fluidas entre páginas y un sistema de gestión de contenido respaldado por Appwrite. Toda la multimedia se sirve desde AWS S3 con preloading inteligente. En producción para un negocio real.",
+        "description": "Plataforma de promoción y gestión de eventos con un fuerte componente visual: animaciones interactivas de partículas, transiciones fluidas entre páginas y un sistema de gestión de contenido respaldado por Appwrite. Desarrollé todo el frontend, incluida la integración con el backend. En producción para un negocio real.",
         "highlights": [
           "Animaciones de partículas con tsparticles sincronizadas con el scroll",
           "Transiciones de página suaves con Framer Motion (layout animations + AnimatePresence)",
-          "Backend serverless con Appwrite (auth, base de datos, storage)",
-          "Optimización de medios con AWS S3 + preloading basado en viewport"
+          "Integración del frontend con Appwrite (auth, base de datos, storage)"
         ],
         "image": "/projects/cubanparty.jpg",
         "accent": "f472b6",
@@ -280,22 +271,18 @@
           "decisions": [
             {
               "title": "Particle system adaptativo",
-              "body": "Implementé detección de capacidad del dispositivo para reducir partículas y desactivar interactividad en mobile, manteniendo 60fps consistentes incluso en gama media."
+              "body": "Implementé detección de capacidad del dispositivo para reducir partículas y desactivar interactividad en mobile, para mantener la fluidez en móviles de gama media."
             },
             {
-              "title": "Appwrite como BaaS",
-              "body": "Elegí Appwrite frente a Firebase por su modelo de datos relacional, su API REST cacheable y su SDK que se integra cleanly con SWR para datos en tiempo real."
+              "title": "Integración con Appwrite",
+              "body": "Conecté la interfaz con Appwrite (autenticación, base de datos y storage) usando SWR para mantener los datos sincronizados sin un backend propio."
             },
             {
               "title": "Layout animations con Framer Motion",
-              "body": "Usé layoutId para transiciones compartidas entre listado y detalle de eventos, dando una sensación cinematográfica sin penalización de rendimiento."
-            },
-            {
-              "title": "AWS S3 + transformaciones on-the-fly",
-              "body": "Combiné S3 con transformaciones de imágenes en edge para servir formatos modernos (AVIF/WebP) según el browser del usuario, reduciendo el peso medio de imagen un 70%."
+              "body": "Usé layoutId para transiciones compartidas entre listado y detalle de eventos, dando una sensación cinematográfica."
             }
           ],
-          "outcome": "La plataforma logró Lighthouse Performance 90+ en mobile pese a las animaciones, y se convirtió en una pieza de portafolio que demuestra que rendimiento y diseño visual no son excluyentes."
+          "outcome": "La plataforma está en producción para un negocio real y demuestra que un componente visual fuerte puede convivir con una buena experiencia en móvil."
         }
       },
       {

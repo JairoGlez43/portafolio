@@ -84,9 +84,7 @@
         "label": "Hands-on experience",
         "items": [
           "Supabase",
-          "Stripe",
           "Appwrite",
-          "AWS S3",
           "Prisma",
           "PostgreSQL",
           "Node.js",
@@ -196,19 +194,18 @@
           "Next.js",
           "TypeScript",
           "Tailwind CSS",
-          "Supabase",
-          "Stripe",
           "Prisma",
+          "PostgreSQL",
           "Framer Motion",
           "i18n",
           "Vercel"
         ],
-        "description": "A yacht charter platform in production for a real business in Miami: a multi-language catalog (EN/ES), an admin panel, and a full booking flow with Stripe payments. I built the frontend and the animations, working in collaboration with a senior developer who led the backend.",
+        "description": "A yacht charter platform in production for a real business in Miami, with a multi-language catalog (EN/ES), an admin panel, and bookings with payments. I built the interface and the animations and handled backend tasks and fixes; a senior developer owned the backend, the admin panel, and payments.",
         "highlights": [
-          "Multi-language catalog (EN/ES) with SEO optimized for local discovery",
-          "Booking flow integrated with Stripe payments",
-          "Admin panel to manage the catalog and reservations",
-          "Auth and media storage with Supabase; smooth animations with Framer Motion"
+          "Multi-language interface (EN/ES) with SEO for local discovery",
+          "Smooth mobile animations with Framer Motion",
+          "Backend tasks and fixes with Prisma over PostgreSQL",
+          "Teamwork with a senior developer who owned the backend, the admin panel, and payments"
         ],
         "image": "/projects/yacht-miami-experience.jpg",
         "accent": "2a9d8f",
@@ -221,19 +218,15 @@
         ],
         "caseStudy": {
           "challenge": "Give a real Miami yacht charter business a production web presence that felt premium and trustworthy while handling a real booking and payment flow, in two languages, without sacrificing mobile speed.",
-          "solution": "I built the frontend end to end — the multi-language catalog, the booking flow, and the admin panel — and integrated Stripe for payments and Supabase for auth and media, working closely with a senior developer who led the backend architecture.",
+          "solution": "I built the bilingual interface and the animations, and handled backend tasks and fixes with Prisma over PostgreSQL, working closely with a senior developer who owned the backend architecture, the admin panel, and the payment integration.",
           "decisions": [
-            {
-              "title": "Booking flow with Stripe",
-              "body": "I implemented the checkout and payment flow with Stripe, keeping the UI clear and reassuring at every step so users could complete a real booking with confidence."
-            },
             {
               "title": "Multi-language catalog (EN/ES)",
               "body": "I structured the catalog and content for two languages with SEO optimized for local searches, so the business could reach both local and international clients."
             },
             {
-              "title": "Supabase for auth and storage",
-              "body": "I used Supabase for authentication and media storage, and Prisma over PostgreSQL for typed data access, collaborating with the senior developer on the data model."
+              "title": "Working with the backend",
+              "body": "I handled backend tasks and fixes and checked the data with Prisma over PostgreSQL, coordinating with the senior developer, who owned the architecture, the admin panel, and payments."
             },
             {
               "title": "Premium narrative and performance",
@@ -248,7 +241,7 @@
         "title": "CubanParty",
         "subtitle": "Events platform with interactive animations",
         "year": "2024",
-        "role": "Frontend Developer",
+        "role": "Frontend Developer · teamed with a senior developer",
         "status": "live",
         "stack": [
           "Next.js 15",
@@ -258,15 +251,13 @@
           "Framer Motion",
           "tsparticles",
           "Radix UI",
-          "Appwrite",
-          "AWS S3"
+          "Appwrite"
         ],
-        "description": "An event promotion and management platform with a strong visual layer: interactive particle animations, smooth page transitions, and a content-management system backed by Appwrite. All media is served from AWS S3 with intelligent preloading. In production for a real business.",
+        "description": "An event promotion and management platform with a strong visual layer: interactive particle animations, smooth page transitions, and a content-management system backed by Appwrite. I built the entire frontend, including the backend integration. In production for a real business.",
         "highlights": [
           "Particle animations with tsparticles synchronized to scroll",
           "Smooth page transitions with Framer Motion (layout animations + AnimatePresence)",
-          "Serverless backend with Appwrite (auth, database, storage)",
-          "Media optimization with AWS S3 + viewport-based preloading"
+          "Frontend integration with Appwrite (auth, database, storage)"
         ],
         "image": "/projects/cubanparty.jpg",
         "accent": "f472b6",
@@ -280,22 +271,18 @@
           "decisions": [
             {
               "title": "Adaptive particle system",
-              "body": "I implemented device capability detection to reduce particles and disable interactivity on mobile, keeping a consistent 60fps even on mid-range devices."
+              "body": "I implemented device capability detection to reduce particles and disable interactivity on mobile, to keep motion smooth on mid-range phones."
             },
             {
-              "title": "Appwrite as BaaS",
-              "body": "I chose Appwrite over Firebase for its relational data model, cacheable REST API, and SDK that integrates cleanly with SWR for real-time data."
+              "title": "Appwrite integration",
+              "body": "I connected the interface to Appwrite (auth, database, and storage) using SWR to keep data in sync without a custom backend."
             },
             {
               "title": "Layout animations with Framer Motion",
-              "body": "I used layoutId for shared transitions between event lists and detail views, creating a cinematic feel without a performance penalty."
-            },
-            {
-              "title": "AWS S3 + on-the-fly transformations",
-              "body": "I combined S3 with image transformations at the edge to serve modern formats (AVIF/WebP) based on the user's browser, reducing average image weight by 70%."
+              "body": "I used layoutId for shared transitions between event lists and detail views, creating a cinematic feel."
             }
           ],
-          "outcome": "The platform achieved Lighthouse Performance 90+ on mobile despite the animations, and became a portfolio piece showing that performance and visual design can work together."
+          "outcome": "The platform is live in production for a real business and shows that a strong visual layer can coexist with a good mobile experience."
         }
       },
       {
