@@ -49,15 +49,15 @@
   "projectsSection": {
     "eyebrow": "projects",
     "title": "Things I've built",
-    "description": "A selection of projects I've worked on over the last few years, from multi-tenant SaaS platforms to richly animated websites. Each one shows a different kind of work."
+    "description": "Real projects: first the ones I built solo for my clients, then the ones I worked on alongside a senior developer. Each one states my role."
   },
   "about": {
     "eyebrow": "about me",
     "title": "How I got here",
     "paragraphs": [
-      "I started by studying Pharmacy at the University of Havana, where I earned my degree. During those years I also completed the first year of Computer Science, which I left for personal reasons — but my curiosity for programming stayed with me.",
-      "I picked it back up through self-directed learning and, over the last 2 years, I've built real web applications, both in collaboration with senior developers and as projects I carried from start to finish: products in production for real businesses, multi-tenant SaaS platforms, and websites with advanced animations.",
-      "Today I work from Madrid, specializing in frontend with React and Next.js, and I am available for remote or on-site projects. I care about interfaces that feel fast, accessible, and well designed."
+      "I earned a degree in Pharmaceutical Sciences at the University of Havana and worked in the pharmaceutical industry. In that period I wrote my first lines of code, and in 2023 I audited the first year of Computer Science: programming went from curiosity to career path.",
+      "I have been programming in the React ecosystem since 2024. Since March 2025 I have worked on production projects for clients: first alongside a senior developer and now as a freelancer, building products that real clients use from start to finish, frontend and backend.",
+      "I work remotely, with React, Next.js and TypeScript as my base, and with AI agents within a process of specs, verification and tests. I care about interfaces that feel fast, accessible and well made."
     ],
     "stackLabel": "Technical stack",
     "skillGroups": [
@@ -66,8 +66,9 @@
         "items": [
           "JavaScript",
           "TypeScript",
-          "React 18/19",
-          "Next.js",
+          "React 19",
+          "Next.js 16",
+          "Astro",
           "Tailwind CSS",
           "Radix UI",
           "shadcn/ui",
@@ -75,38 +76,32 @@
           "GSAP",
           "SWR",
           "React Hook Form",
-          "Git",
-          "Vercel",
-          "Figma"
+          "Zod",
+          "next-intl"
         ]
       },
       {
-        "label": "Hands-on experience",
+        "label": "Backend, data and quality",
         "items": [
-          "Supabase",
-          "Appwrite",
-          "Prisma",
-          "PostgreSQL",
           "Node.js",
           "Express",
+          "REST APIs",
+          "Supabase",
+          "PostgreSQL",
+          "Prisma",
           "MongoDB",
-          "next-intl",
-          "Turborepo",
-          "SEO",
-          "Core Web Vitals"
+          "Appwrite",
+          "NextAuth.js",
+          "Vitest",
+          "Playwright",
+          "GitHub Actions",
+          "Lighthouse",
+          "Technical SEO"
         ]
       },
       {
-        "label": "Familiar with",
-        "items": [
-          "Vitest",
-          "React Testing Library",
-          "Zustand",
-          "Redux",
-          "Docker",
-          "CI/CD",
-          "Agile/Scrum"
-        ]
+        "label": "Basic knowledge",
+        "items": ["Redux Toolkit", "Zustand", "Docker"]
       }
     ]
   },
@@ -184,28 +179,89 @@
   "projects": {
     "items": [
       {
-        "slug": "yacht-miami-experience",
-        "title": "Yacht Miami Experience",
-        "subtitle": "Yacht charter platform in production for a real Miami business, with bookings and payments",
-        "year": "2025",
-        "role": "Frontend Developer · in collaboration with a senior dev who led the backend",
+        "slug": "bad-habits-yacht",
+        "title": "Bad Habits Yacht",
+        "subtitle": "Bilingual production website for a yacht rental business in Miami, built solo",
+        "year": "2026",
+        "role": "Full-Stack Web Developer · freelance, solo",
         "status": "live",
         "stack": [
-          "Next.js",
+          "Next.js 16",
+          "React 19",
           "TypeScript",
           "Tailwind CSS",
-          "Prisma",
-          "PostgreSQL",
-          "Framer Motion",
-          "i18n",
-          "Vercel"
+          "Supabase",
+          "next-intl",
+          "GSAP"
         ],
-        "description": "A yacht charter platform in production for a real business in Miami, with a multi-language catalog (EN/ES), an admin panel, and bookings with payments. I built the interface and the animations and handled backend tasks and fixes; a senior developer owned the backend, the admin panel, and payments.",
+        "description": "A bilingual (EN/ES) website for a client who sold only through Instagram and WhatsApp. I built it from start to finish, frontend and backend: the fleet, seasonal pricing, moderated reviews, bookings delivered through WhatsApp, and an admin panel so the owner can manage everything.",
         "highlights": [
-          "Multi-language interface (EN/ES) with SEO for local discovery",
-          "Smooth mobile animations with Framer Motion",
-          "Backend tasks and fixes with Prisma over PostgreSQL",
-          "Teamwork with a senior developer who owned the backend, the admin panel, and payments"
+          "Admin panel: photos and videos with drag-and-drop ordering, seasonal pricing and review moderation",
+          "Supabase with Row Level Security, checked by a verification script",
+          "Bookings save the lead and open WhatsApp with a pre-filled message",
+          "Mobile Lighthouse 97 / 100 / 100 (performance, accessibility, best practices)"
+        ],
+        "image": "/projects/bad-habits-yacht.jpg",
+        "accent": "c9a35b",
+        "featured": true,
+        "links": [
+          { "label": "See live", "href": "https://www.badhabitsyacht.com/" }
+        ]
+      },
+      {
+        "slug": "catalogo-tiendas-cuba",
+        "title": "Online catalog for shops in Cuba",
+        "subtitle": "Own product: a lightweight catalog sold to each food shop",
+        "year": "2026",
+        "role": "Full-Stack Web Developer · freelance, solo",
+        "status": "live",
+        "stack": [
+          "Astro",
+          "TypeScript",
+          "Tailwind CSS",
+          "Supabase",
+          "Cloudflare Pages"
+        ],
+        "description": "An online catalog for food shops in Cuba, where connections are slow. One repository builds the site of every shop that buys it; the first client, La Antigua de Migue, already uses it and the owner updates it from her phone.",
+        "highlights": [
+          "Static pages with a script-enforced weight budget: HTML and CSS ≤ 50 KB, no JavaScript by default",
+          "Tested on real 4G mobile data in Cuba",
+          "Owner panel: products, categories and photos from the phone, published through an Edge Function",
+          "One site per shop from a single codebase"
+        ],
+        "image": "/projects/catalogo-tiendas-cuba.jpg",
+        "accent": "c2410c",
+        "featured": true,
+        "links": [
+          {
+            "label": "See the demo",
+            "href": "https://tienda-demo-cuba.vercel.app/"
+          },
+          { "label": "First client", "href": "https://laantiguademigue.com/" }
+        ]
+      },
+      {
+        "slug": "yacht-miami-experience",
+        "title": "Yacht Miami Experience",
+        "subtitle": "Yacht rental platform in production for a real Miami business",
+        "year": "2026",
+        "role": "Frontend Developer · teamed with a senior developer",
+        "status": "live",
+        "stack": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "Framer Motion",
+          "Prisma",
+          "next-intl"
+        ],
+        "description": "A yacht rental platform in production for a real business in Miami, with a fleet, bookings and payments. I built the public sections with animations, each yacht's detail page, the reviews, and the admin's yacht image manager; the senior developer built the bilingual setup, payments, database and back office.",
+        "highlights": [
+          "Bilingual public sections with entrance animations (fleet, testimonials, FAQ, services)",
+          "Yacht detail page: swipe gallery, booking bar, hourly pricing and filters",
+          "Reviews with cursor pagination in server actions (Prisma)",
+          "Yacht image manager in the admin panel"
         ],
         "image": "/projects/yacht-miami-experience.jpg",
         "accent": "2a9d8f",
@@ -217,30 +273,34 @@
           }
         ],
         "caseStudy": {
-          "challenge": "Give a real Miami yacht charter business a production web presence that felt premium and trustworthy while handling a real booking and payment flow, in two languages, without sacrificing mobile speed.",
-          "solution": "I built the bilingual interface and the animations, and handled backend tasks and fixes with Prisma over PostgreSQL, working closely with a senior developer who owned the backend architecture, the admin panel, and the payment integration.",
+          "challenge": "Give a real Miami yacht rental business a website that felt premium and trustworthy, showed its fleet in detail and led customers to book, in two languages and with a good mobile experience.",
+          "solution": "Teamed with a senior developer, I built the customer-facing side and some pieces of the admin panel. The senior developer set up the bilingual system, Stripe payments, the database, authentication and the back office, and I translated my components into that system.",
           "decisions": [
             {
-              "title": "Multi-language catalog (EN/ES)",
-              "body": "I structured the catalog and content for two languages with SEO optimized for local searches, so the business could reach both local and international clients."
+              "title": "A yacht page built for booking",
+              "body": "Each yacht's page combines a swipe gallery, the spec sheet and an always-reachable booking bar, with hourly pricing and filters."
             },
             {
-              "title": "Working with the backend",
-              "body": "I handled backend tasks and fixes and checked the data with Prisma over PostgreSQL, coordinating with the senior developer, who owned the architecture, the admin panel, and payments."
+              "title": "Reviews with cursor pagination",
+              "body": "Reviews load in batches with cursor pagination in server actions with Prisma, so the page does not grow out of control as reviews arrive."
             },
             {
-              "title": "Premium narrative and performance",
-              "body": "I designed a cohesive premium experience with Framer Motion animations that stay smooth on mobile, and optimized metadata and asset loading for speed."
+              "title": "Yacht image manager",
+              "body": "In the admin panel I built the image manager for each yacht, with its API route, so the business can update photos without touching code."
+            },
+            {
+              "title": "Entrance animations",
+              "body": "The public sections enter with staggered Framer Motion animations that set the premium tone without getting in the way of reading on mobile."
             }
           ],
-          "outcome": "The platform is live in production for a real business, taking real bookings and payments — my strongest example of shipping a complete commercial product as the frontend lead alongside a senior backend developer."
+          "outcome": "The platform is in production for a real Miami business. It was my most complete team project: the public interface, pages backed by real data and pieces of the admin panel, alongside a senior developer who owned the architecture."
         }
       },
       {
         "slug": "cubanparty",
-        "title": "CubanParty",
-        "subtitle": "Events platform with interactive animations",
-        "year": "2024",
+        "title": "Cuban Party",
+        "subtitle": "Events platform for a party business in Uruguay, now the CuParty directory",
+        "year": "2025",
         "role": "Frontend Developer · teamed with a senior developer",
         "status": "live",
         "stack": [
@@ -250,14 +310,13 @@
           "Tailwind CSS v4",
           "Framer Motion",
           "tsparticles",
-          "Radix UI",
           "Appwrite"
         ],
-        "description": "An event promotion and management platform with a strong visual layer: interactive particle animations, smooth page transitions, and a content-management system backed by Appwrite. I built the entire frontend, including the backend integration. In production for a real business.",
+        "description": "An events platform for Cuban Party, a party business in Uruguay. I built the public frontend and the authentication with Appwrite; the senior developer built the Appwrite base and the admin dashboard. The business did not take off, and today the site runs as the CuParty directory, maintained by the senior developer.",
         "highlights": [
-          "Particle animations with tsparticles synchronized to scroll",
-          "Smooth page transitions with Framer Motion (layout animations + AnimatePresence)",
-          "Frontend integration with Appwrite (auth, database, storage)"
+          "Public frontend: gallery with a modal per event, touch testimonial carousel and dropdown navigation",
+          "Particle background with tsparticles and Framer Motion animations",
+          "Authentication with Appwrite: sign-up with server actions, session handling with middleware and password recovery"
         ],
         "image": "/projects/cubanparty.jpg",
         "accent": "f472b6",
@@ -266,166 +325,28 @@
           { "label": "See live", "href": "https://www.cubanparty.uy/" }
         ],
         "caseStudy": {
-          "challenge": "Create a memorable visual experience for an events platform without sacrificing performance on mobile devices, where most of the audience visits. The challenge was integrating complex particle animations with real-time data without frame drops.",
-          "solution": "I combined tsparticles for background effects (with lightweight presets on mobile) and Framer Motion for UI transitions, clearly separating decorative animation from interactive motion. Data management with Appwrite + SWR keeps the app reactive without a custom backend.",
+          "challenge": "Give a Cuban party business in Uruguay a website with a strong visual personality to show its events, with user accounts, working well on mobile, where most of its audience comes from.",
+          "solution": "Teamed with a senior developer, I built the public frontend with Next.js 15 and Framer Motion and the user authentication with Appwrite. The senior developer set up the Appwrite base, the admin dashboard (events, sponsors, staff, testimonials) and file uploads.",
           "decisions": [
             {
-              "title": "Adaptive particle system",
-              "body": "I implemented device capability detection to reduce particles and disable interactivity on mobile, to keep motion smooth on mid-range phones."
+              "title": "A gallery per event",
+              "body": "A gallery page with a modal per event, to browse each party's photos without leaving the list."
             },
             {
-              "title": "Appwrite integration",
-              "body": "I connected the interface to Appwrite (auth, database, and storage) using SWR to keep data in sync without a custom backend."
+              "title": "Touch testimonial carousel",
+              "body": "A testimonial carousel with a swipe gesture, designed for thumbs on mobile."
             },
             {
-              "title": "Layout animations with Framer Motion",
-              "body": "I used layoutId for shared transitions between event lists and detail views, creating a cinematic feel."
+              "title": "Authentication with Appwrite",
+              "body": "Sign-up with server actions, session handling with middleware, and a password recovery and reset flow."
+            },
+            {
+              "title": "Particles and animations",
+              "body": "A layout with a particle background (tsparticles) and Framer Motion entrance animations to give the site its party feel."
             }
           ],
-          "outcome": "The platform is live in production for a real business and shows that a strong visual layer can coexist with a good mobile experience."
+          "outcome": "The party business did not take off, and the senior developer turned the site into CuParty, a directory of the Cuban community in Uruguay that is still online. For me it was the first project with real user authentication."
         }
-      },
-      {
-        "slug": "voo-platform",
-        "title": "VOO Platform",
-        "subtitle": "Multi-tenant SaaS frontend for e-commerce, bookings, and events",
-        "year": "2024 — Present",
-        "role": "Frontend Developer",
-        "status": "private",
-        "stack": [
-          "Next.js",
-          "React 19",
-          "TypeScript",
-          "Tailwind CSS",
-          "Radix UI",
-          "Framer Motion",
-          "next-intl",
-          "Zustand",
-          "SWR",
-          "Turborepo"
-        ],
-        "description": "A multi-tenant SaaS platform that lets event, hospitality, and service businesses launch their own site in minutes. I built the frontend UI teamed with a senior developer: customer dashboard, global admin panel, public landing page, and a customizable template system serving multiple tenants from a single codebase.",
-        "highlights": [
-          "Monorepo with 3 frontend apps and shared packages (UI, auth, queries, emails)",
-          "Custom domain support with dynamic tenant routing",
-          "Multi-language support with next-intl and dynamic theming configurable per business",
-          "Reusable, accessible component library (Radix UI + shadcn/ui)"
-        ],
-        "image": "/projects/voo-platform.svg",
-        "accent": "60a5fa",
-        "featured": true,
-        "caseStudy": {
-          "challenge": "Build the frontend of a multi-tenant SaaS from scratch, allowing three very different verticals (events, hospitality, and services) to offer a personalized end-user experience without duplicating code, while keeping accessibility and performance at an enterprise-product level.",
-          "solution": "Teamed with a senior developer, I helped build a Turborepo monorepo architecture with three independent applications (customer dashboard, global admin, and landing page) sharing UI, authentication, query, and email-template packages. The template system lets each tenant customize colors, typography, language, and content blocks without touching code.",
-          "decisions": [
-            {
-              "title": "UI composition with Radix + shadcn/ui",
-              "body": "I built an accessible component system (WAI-ARIA) reused across the 3 apps, with semantic CSS-variable tokens to support tenant theming at runtime without recompilation."
-            },
-            {
-              "title": "Internationalization with next-intl",
-              "body": "I integrated next-intl with subdomain segmentation to serve different languages depending on each tenant's region, with automatic fallback and pluralization support."
-            },
-            {
-              "title": "Customizable template system",
-              "body": "I built a template layer that lets each tenant configure theme, content blocks, and language, so a new business can launch without engineering work."
-            },
-            {
-              "title": "End-to-end typing",
-              "body": "I shared API-generated types across the frontend apps, eliminating contract errors and giving full autocomplete for every call."
-            }
-          ],
-          "outcome": "The product supports multiple tenants with a modular architecture that makes it possible to add new verticals in days, not weeks. Still in active development ahead of its public launch."
-        }
-      },
-      {
-        "slug": "dev-events",
-        "title": "Dev Events",
-        "subtitle": "Platform to discover tech events and networking",
-        "year": "2025",
-        "role": "Frontend Developer",
-        "status": "live",
-        "stack": [
-          "Next.js",
-          "TypeScript",
-          "Tailwind CSS",
-          "shadcn/ui",
-          "MongoDB",
-          "Vercel"
-        ],
-        "description": "A personal project: an events platform for developers built with the latest Next.js features (App Router, Server Components) and MongoDB persistence, with a simple and fast experience for both users and content management.",
-        "highlights": [
-          "Fast event discovery with filters and a clean interface",
-          "MongoDB-backed data layer and Vercel deployment",
-          "Mobile and desktop-first navigation experience",
-          "Live deployed project with public repository"
-        ],
-        "image": "/projects/dev-events.jpg",
-        "accent": "3b82f6",
-        "featured": true,
-        "links": [
-          {
-            "label": "See live",
-            "href": "https://devevents-next-mongodb.vercel.app/"
-          },
-          {
-            "label": "Code on GitHub",
-            "href": "https://github.com/JairoGlez43/dev-events.git"
-          }
-        ]
-      },
-      {
-        "slug": "mojitos-bar",
-        "title": "Mojitos Bar",
-        "subtitle": "Cocktail website with animated GSAP storytelling",
-        "year": "2025",
-        "role": "Frontend Developer",
-        "status": "live",
-        "stack": ["React", "TypeScript", "Vite", "Tailwind CSS", "GSAP"],
-        "description": "A one-page cocktail bar website built as a personal showcase for advanced GSAP animations. Every section is choreographed with timelines and ScrollTriggers, demonstrating control over micro-interactions and visual storytelling.",
-        "highlights": [
-          "GSAP timelines with ScrollTrigger in every section",
-          "Character-by-character text reveals synchronized with scroll",
-          "Multi-layer parallax and complex animation scrubbing",
-          "Responsive design that keeps its fluidity on mobile"
-        ],
-        "image": "/projects/mojitos-bar.jpg",
-        "accent": "34d399",
-        "featured": true,
-        "links": [
-          { "label": "See live", "href": "https://mojitos-bar.vercel.app/" },
-          {
-            "label": "Code on GitHub",
-            "href": "https://github.com/JairoGlez43/Mojitos-Bar.git"
-          }
-        ]
-      },
-      {
-        "slug": "memecoin",
-        "title": "Memecoin Dashboard",
-        "subtitle": "Token trading interface with real-time visualization",
-        "year": "2024",
-        "role": "Frontend Developer",
-        "status": "private",
-        "stack": [
-          "Next.js 15",
-          "React 19",
-          "TypeScript",
-          "Tailwind CSS v4",
-          "Radix UI",
-          "React Hook Form",
-          "date-fns"
-        ],
-        "description": "Dashboard for managing and visualizing crypto token transactions. Complex forms with real-time validation, price evolution charts, and responsive design optimized for long sessions on large screens.",
-        "highlights": [
-          "Multi-step forms with React Hook Form and instant validation",
-          "Real-time data visualization with optimistic updates",
-          "Responsive design optimized for long desktop sessions",
-          "Contextual notification system with Radix Toast"
-        ],
-        "image": "/projects/memecoin.jpg",
-        "accent": "fbbf24",
-        "featured": true
       }
     ]
   }

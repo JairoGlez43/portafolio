@@ -33,16 +33,16 @@
     <section>
       <h2>Perfil</h2>
       <p>
-        Desarrollador frontend con casi 3 años construyendo aplicaciones web con
-        React, Next.js y TypeScript. He desarrollado de principio a fin,
-        frontend y backend, productos que hoy usan clientes reales, y antes
-        trabajé en equipo con un desarrollador senior en plataformas en
-        producción. Especializado en interfaces accesibles y animadas, APIs
-        REST, internacionalización y rendimiento web. Trabajo con agentes de IA
-        (Claude Code) en un proceso con especificaciones, verificación y tests,
-        revisando cada cambio. Licenciado en Ciencias Farmacéuticas, con
-        formación en Ciencias de la Computación. Busco mi primera posición
-        formal en un equipo de producto.
+        Desarrollador frontend con alcance fullstack. Programo en el ecosistema
+        React desde 2024 y desde marzo de 2025 trabajo en proyectos en
+        producción para clientes, primero en equipo con un desarrollador senior
+        y hoy como freelance, desarrollando de principio a fin, frontend y
+        backend, productos que usan clientes reales. Especializado en interfaces
+        accesibles y animadas, APIs REST, internacionalización y rendimiento
+        web. Trabajo con agentes de IA (Claude Code) en un proceso con
+        especificaciones, verificación y tests, revisando cada cambio.
+        Licenciado en Ciencias Farmacéuticas, con formación en Ciencias de la
+        Computación. Busco mi primera posición formal en un equipo de producto.
       </p>
     </section>
 
@@ -65,52 +65,56 @@
         <li>
           Panel de administración de fotos y vídeos (drag and drop), precios por
           temporada y moderación de reseñas; las reservas guardan el lead y
-          abren WhatsApp con el mensaje rellenado. SEO técnico (schema.org,
-          hreflang, sitemap) y Lighthouse móvil 97 / 100 / 100 (rendimiento,
-          accesibilidad, buenas prácticas).
+          abren WhatsApp con el mensaje rellenado. SEO técnico y Lighthouse
+          móvil 97/100/100 (rendimiento, accesibilidad, buenas prácticas).
         </li>
         <li>
           <strong>Catálogo online para tiendas de alimentación en Cuba</strong>
           (<a href="https://laantiguademigue.com">laantiguademigue.com</a>):
-          vendido a su primer cliente y en uso; la dueña actualiza productos y
-          fotos desde el móvil. Astro, TypeScript, Supabase (Auth, PostgreSQL,
+          producto propio, vendido a su primer cliente y en uso. Un mismo código
+          genera un sitio por tienda, con páginas estáticas y un presupuesto de
+          peso comprobado por script para conexiones lentas (HTML y CSS ≤ 50 KB,
+          sin JavaScript por defecto). Astro, TypeScript, Supabase (Auth,
           Storage, Edge Functions) y Cloudflare Pages.
-        </li>
-        <li>
-          Pensado para conexiones lentas: páginas estáticas con presupuesto de
-          peso comprobado por script (HTML y CSS ≤ 50 KB comprimidos, sin
-          JavaScript por defecto), probado con 4G real. Un mismo código genera
-          un sitio por tienda.
         </li>
       </ul>
 
       <h3>
         Desarrollador Frontend · Colaboración con desarrollador senior (remoto)
-        <span class="dates">| Ene 2024 – May 2026</span>
+        <span class="dates">| Mar 2025 – May 2026</span>
       </h3>
       <ul>
         <li>
           <strong>Yacht Miami Experience</strong>
           (<a href="https://www.yachtmiamiexperience.com"
             >yachtmiamiexperience.com</a
-          >): alquiler de yates en producción para un negocio de Miami.
-          Desarrollé la interfaz bilingüe (ES/EN) y las animaciones con Next.js,
-          TypeScript, Tailwind CSS y Framer Motion, e hice tareas y correcciones
-          en el backend (Prisma, PostgreSQL); el backend, el dashboard y los
-          pagos los llevó el senior.
+          >): alquiler de yates para un negocio de Miami. Desarrollé las
+          secciones públicas bilingües con animaciones, la página de detalle de
+          cada yate (galería deslizable, barra de reserva, precios y filtros por
+          horas), las reseñas con paginación por cursor en server actions y el
+          gestor de imágenes del panel de yates (Next.js 16, Tailwind CSS,
+          Framer Motion, Prisma). El sistema bilingüe, los pagos, la base de
+          datos y el backoffice los hizo el senior.
         </li>
         <li>
-          <strong>VOO Platform</strong>: interfaz de un SaaS multi-tenant con 3
-          apps (dashboard, admin y landing) en un monorepo Turborepo:
-          componentes accesibles (Radix UI, shadcn/ui), theming por cliente,
-          next-intl y SWR.
+          <strong>Restaurantes.uy</strong>
+          (<a href="https://restaurantes.uy">restaurantes.uy</a>): directorio de
+          restaurantes en Uruguay. Desarrollé el frontend de la home:
+          navegación, carruseles de populares y categorías, promociones y slider
+          principal con GSAP (Next.js 15, React 19).
         </li>
         <li>
-          <strong>CubanParty</strong>
-          (<a href="https://www.cubanparty.uy">cubanparty.uy</a>): plataforma de
-          eventos en producción para un negocio de Uruguay. Desarrollé todo el
-          frontend: interfaz, animaciones e integración con el backend
-          (Appwrite), con Next.js 15, React 19 y Framer Motion.
+          <strong>Cuban Party</strong> (hoy CuParty,
+          <a href="https://www.cubanparty.uy">cubanparty.uy</a>): plataforma de
+          eventos para un negocio de fiestas en Uruguay. Desarrollé el frontend
+          público (galería con modal por evento, carrusel táctil, partículas y
+          animaciones con Framer Motion) y la autenticación con Appwrite:
+          registro con server actions, sesión con middleware y recuperación de
+          contraseña (Next.js 15, React 19).
+        </li>
+        <li>
+          <strong>MemeExchange</strong>: frontend completo de un exchange de
+          memecoins no lanzado (Next.js 15, shadcn/ui, SWR, React Hook Form).
         </li>
       </ul>
     </section>
@@ -127,13 +131,6 @@
           integración continua con GitHub Actions en cada push; despliegue
           continuo en Vercel.
         </li>
-        <li>
-          <strong>Reelframe</strong>
-          (<a href="https://filmaker-portafolio.vercel.app"
-            >filmaker-portafolio.vercel.app</a
-          >, en curso): plantilla de portafolio cinematográfico con Next.js 16,
-          GSAP, Lenis y View Transitions.
-        </li>
       </ul>
     </section>
 
@@ -148,7 +145,7 @@
       <p>
         <strong>Backend y datos:</strong> Node.js, Express, APIs REST, Supabase
         (Auth, PostgreSQL, Row Level Security, Storage, Edge Functions), Prisma,
-        MongoDB, Appwrite
+        MongoDB, Appwrite, NextAuth.js
       </p>
       <p>
         <strong>Calidad y entrega:</strong> Vitest, Playwright, GitHub Actions
@@ -169,8 +166,8 @@
       <h2>Formación</h2>
       <ul>
         <li>
-          <strong>Full Stack Open</strong>, Universidad de Helsinki (online):
-          partes 0–4 (React, Node.js, Express, MongoDB, testing de APIs)
+          <strong>Full Stack Open</strong>, Universidad de Helsinki (online,
+          2024): partes 0–4 (React, Node.js, Express, MongoDB, testing de APIs)
         </li>
         <li>
           <strong>Oyente del 1.er año de Ciencias de la Computación</strong>,
