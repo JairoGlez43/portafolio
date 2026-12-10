@@ -49,27 +49,27 @@ export function LocaleToggle({ locale, labels }: LocaleToggleProps) {
 
   return (
     <div className="inline-flex w-fit items-center gap-1 rounded-md border border-border bg-muted/30 p-1 text-xs">
+      {/* The visible code starts the accessible name (WCAG 2.5.3, label in
+          name); the sr-only text keeps the full description for readers. */}
       <button
         type="button"
-        aria-label={labels.switchToEnglish}
         onClick={() => toggleLocale("en")}
         className={cn(
           "h-7 rounded px-2.5 font-mono text-muted-foreground uppercase transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
           locale === "en" && "bg-background text-foreground shadow-sm",
         )}
       >
-        EN
+        EN<span className="sr-only">, {labels.switchToEnglish}</span>
       </button>
       <button
         type="button"
-        aria-label={labels.switchToSpanish}
         onClick={() => toggleLocale("es")}
         className={cn(
           "h-7 rounded px-2.5 font-mono text-muted-foreground uppercase transition-colors hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
           locale === "es" && "bg-background text-foreground shadow-sm",
         )}
       >
-        ES
+        ES<span className="sr-only">, {labels.switchToSpanish}</span>
       </button>
     </div>
   );

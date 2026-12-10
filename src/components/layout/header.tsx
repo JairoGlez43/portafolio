@@ -49,13 +49,15 @@ export function Header({
       )}
     >
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+        {/* The visible logo starts the accessible name (WCAG 2.5.3, label in
+            name); the sr-only text keeps "home" for screen readers. */}
         <Link
           href={`/${locale}`}
-          aria-label={dictionary.homeLabel}
           className="font-mono text-sm font-bold tracking-tight transition-colors hover:text-accent"
           onClick={closeMobileMenu}
         >
           jairo.gz<span className="text-accent">.</span>
+          <span className="sr-only">, {dictionary.homeLabel}</span>
         </Link>
 
         <nav
